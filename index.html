@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gerador de senhas seguras e personalizáveis">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Toastify CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="src/styles.css">
+    
+    <title>Gerador de Senhas</title>
+</head>
+<body>
+    <main class="main-container">
+        <div class="card">
+            <!-- Header -->
+            <header class="card-header">
+                <img src="src/img/ilustracao-cadeado.svg" alt="Ilustração de um cadeado representando segurança" class="header-image">
+                <h1 class="title">Gerador de Senhas</h1>
+            </header>
+
+            <!-- Password Display Section -->
+            <section class="password-section" aria-labelledby="password-label">
+                <h2 id="password-label" class="visually-hidden">Senha Gerada</h2>
+                <div class="password-container">
+                    <output id="password" class="password-output" role="status" aria-live="polite"></output>
+                    <div class="password-actions">
+                        <button id="refresh" class="btn-icon" aria-label="Gerar nova senha" title="Gerar nova senha">
+                            <i class="fas fa-redo-alt" aria-hidden="true"></i>
+                        </button>
+                        <button id="copy" class="btn-icon" aria-label="Copiar senha" title="Copiar senha">
+                            <i class="fas fa-copy" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Password Strength Indicator -->
+                <div class="password-strength">
+                    <p class="strength-label">Força da senha:</p>
+                    <div class="strength-meter">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="strength-fill"></div>
+                        </div>
+                        <span class="strength-text" id="strength-text">-</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Password Options Section -->
+            <section class="options-section" aria-labelledby="options-label">
+                <h2 id="options-label" class="section-title">Opções da Senha</h2>
+                
+                <form class="options-form">
+                    <!-- Password Length -->
+                    <div class="form-group">
+                        <div class="input-with-label">
+                            <label for="size" class="form-label">Comprimento da senha</label>
+                            <div class="input-container">
+                                <input 
+                                    type="range" 
+                                    id="size" 
+                                    name="size" 
+                                    min="8" 
+                                    max="32" 
+                                    value="16"
+                                    class="length-slider"
+                                >
+                                <span class="length-value" id="length-value">16</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Character Options -->
+                    <fieldset class="checkbox-group">
+                        <legend class="checkbox-legend">Tipos de caracteres a incluir:</legend>
+                        
+                        <div class="checkbox-item">
+                            <input 
+                                type="checkbox" 
+                                id="include_uppercase" 
+                                name="include_uppercase"
+                                class="checkbox-input"
+                                checked
+                            >
+                            <label for="include_uppercase" class="checkbox-label">
+                                <span class="checkbox-custom"></span>
+                                Incluir letras maiúsculas (A-Z)
+                            </label>
+                        </div>
+                        
+                        <div class="checkbox-item">
+                            <input 
+                                type="checkbox" 
+                                id="include_lowercase" 
+                                name="include_lowercase"
+                                class="checkbox-input"
+                                checked
+                            >
+                            <label for="include_lowercase" class="checkbox-label">
+                                <span class="checkbox-custom"></span>
+                                Incluir letras minúsculas (a-z)
+                            </label>
+                        </div>
+                        
+                        <div class="checkbox-item">
+                            <input 
+                                type="checkbox" 
+                                id="include_number" 
+                                name="include_number"
+                                class="checkbox-input"
+                                checked
+                            >
+                            <label for="include_number" class="checkbox-label">
+                                <span class="checkbox-custom"></span>
+                                Incluir números (0-9)
+                            </label>
+                        </div>
+                        
+                        <div class="checkbox-item">
+                            <input 
+                                type="checkbox" 
+                                id="include_special_character" 
+                                name="include_special_character"
+                                class="checkbox-input"
+                            >
+                            <label for="include_special_character" class="checkbox-label">
+                                <span class="checkbox-custom"></span>
+                                Incluir caracteres especiais (!@#$% etc.)
+                            </label>
+                        </div>
+                    </fieldset>
+                    
+                    <!-- Error Message -->
+                    <div id="error-message" class="error-message" role="alert" aria-live="assertive" hidden>
+                        Selecione pelo menos um tipo de caractere para gerar a senha.
+                    </div>
+                    
+                    <!-- Generate Button -->
+                    <button type="button" id="generate" class="generate-btn">
+                        <i class="fas fa-key" aria-hidden="true"></i>
+                        Gerar Nova Senha
+                    </button>
+                </form>
+            </section>
+            
+            <!-- Security Tips -->
+            <aside class="tips-section" aria-labelledby="tips-label">
+                <h2 id="tips-label" class="section-title">Dicas de Segurança</h2>
+                <ul class="tips-list">
+                    <li>Use senhas com pelo menos 12 caracteres</li>
+                    <li>Combine letras maiúsculas, minúsculas, números e símbolos</li>
+                    <li>Não reuse senhas em diferentes serviços</li>
+                    <li>Considere usar um gerenciador de senhas</li>
+                </ul>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="src/script.js"></script>
+</body>
+</html>
